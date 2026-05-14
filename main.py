@@ -52,21 +52,24 @@ CREATE TABLE IF NOT EXISTS usera(
                         choosen = int(input())
 
 
-                        if choosen == 1:
-                            def Product():
-                                def create_produtct():
-                                    cursor.execute("""
+                        def create_product():
+                            cursor.execute("""
 CREATE TABLE IF NOT EXISTS product(
-                                                   ID INTEGER PRIMARY KEY AUTOINCREMENT,
-                                                   name TEXT NOT NULL,
-                                                   preco INTEGER NOT NULL,
-                                                   descrition TEXT NOT NULL
-                                                   )
+                                           ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                                           name TEXT NOT NULL,
+                                           preco INTEGER NOT NULL,
+                                           descrition TEXT NOT NULL
+                                           )
 """)
-                                    conn.commit()
+                            conn.commit()
+
+
+                        if choosen == 1:
+
+
 
                                 def view_product():
-                                    create_produtct()
+                                    create_product()
 
                                     cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Televisa',145000,'Bom produto vindo diretamente da china em bom estado')")
                                     cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Computador',385000,'Elite bok com capacidade de suportar o que precisas')")
@@ -83,13 +86,29 @@ CREATE TABLE IF NOT EXISTS product(
 
                                 view_product()
 
-                            Product()
+                        elif choosen == 2:
+
+                            create_product()
+
+                            print("Welcome,you can add yours product")
+                            name = input("Write the product name: ")
+                            preco = input("Write the product preco: ")
+                            descrition = input("Write the descrition about your product: ")
 
 
+                            cursor.execute("INSERT INTO product(name,preco,descrition) VALUES(?,?,?)" ,(name,preco,descrition))
 
+                            conn.commit()
 
+                            cursor.execute("SELECT * FROM product")
 
+                            for rows in cursor.fetchall():
+                                print("Your product name: " ,rows[1])
+                                print("Your preco: " ,rows[2])
+                                print("Your descrition: " ,rows[3])
 
+                    
+                    
                 About()
             validation()
     Create()
