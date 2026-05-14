@@ -23,10 +23,11 @@ def apresentation():
             def validation():
                 if senha != password:
                     print("Wrong,your password is not correct!")
+                    exit()
 
                 else:
                     cursor.execute("""
-CREATE TABLE IF NOT EXISTS user(
+CREATE TABLE IF NOT EXISTS usera(
                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
                                    name TEXT NOT NULL,
                                    number INTEGER NOT NULL,
@@ -35,9 +36,10 @@ CREATE TABLE IF NOT EXISTS user(
 """) 
                     conn.commit()
 
-                    cursor.execute("INSERT INTO user(name,number,password) VALUES(?,?,?)" ,(name,number,password))
+                    cursor.execute("INSERT INTO usera(name,number,password) VALUES(?,?,?)" ,(name,number,password))
+                    conn.commit()
 
-                    cursor.execute("SELECT * FROM user")
+                    cursor.execute("SELECT * FROM usera")
 
                     conn.commit()
 
@@ -47,7 +49,7 @@ CREATE TABLE IF NOT EXISTS user(
                         print("1 - Show our product")
                         print("2 - Add new product")
 
-                        choosen = input()
+                        choosen = int(input())
 
 
                         if choosen == 1:
@@ -65,7 +67,7 @@ CREATE TABLE IF NOT EXISTS product(
 
                                 def view_product():
                                     create_produtct()
-                                    
+
                                     cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Televisa',145000,'Bom produto vindo diretamente da china em bom estado')")
                                     cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Computador',385000,'Elite bok com capacidade de suportar o que precisas')")
                                     cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Tefone',100000,'Ultimo grito do ZTE')")
