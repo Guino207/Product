@@ -16,11 +16,11 @@ def apresentation():
     if choose == 1:
         def Create():
             name = input("Put your name: ")
-            number = int(input("Put your number: "))
+            number = input("Put your number: ")
             senha = input("Put your password: ")
             password = input("Confirm your password: ")
 
-            def validation(senha,password):
+            def validation():
                 if senha != password:
                     print("Wrong,your password is not correct!")
 
@@ -29,16 +29,60 @@ def apresentation():
 CREATE TABLE IF NOT EXISTS user(
                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
                                    name TEXT NOT NULL,
-                                   number INTEGER UNIQUE NOT NULL,
+                                   number INTEGER NOT NULL,
                                    password TEXT NOT NULL
                                    )
 """) 
                     conn.commit()
 
+                    cursor.execute("INSERT INTO user(name,number,password) VALUES(?,?,?)" ,(name,number,password))
+
                     cursor.execute("SELECT * FROM user")
 
-                    for row in cursor.fetchall():
-                        print(row[0] ,"boas")
+                    conn.commit()
+
+
+                    def About():
+                        print("What do you do?")
+                        print("1 - Show our product")
+                        print("2 - Add new product")
+
+
+                        def Product():
+                            def Create_product():
+                                cursor.execute("""
+CREATE TABLE IF NOT EXISTS product(
+                                               ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                                               name TEXT NOT NULL,
+                                               preco INTEGER NOT NULL,
+                                               descrition TEXT NOT NULL
+                                               )
+""")
+                                conn.commit()
+
+                            def view_product():
+                                Create_product()
+                                cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Televisa',145000,'Bom produto vindo diretamente da china em bom estado')")
+                                cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Computador',385000,'Elite bok com capacidade de suportar o que precisas')")
+                                cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Tefone',100000,'Ultimo grito do ZTE')")
+
+                                conn.commit()
+
+                                cursor.execute("SELECT * FROM product")
+
+                                for rows in cursor.fetchall():
+                                    print("O name of product: " ,rows[1])
+                                    print("The preco: " ,rows[2])
+                                    print("The descrition: " ,rows[3])
+
+                            view_product()
+                        Product()
+                About()
+            validation()
+    Create()
+apresentation()
+
+
 
 
     
