@@ -112,9 +112,4 @@ CREATE TABLE IF NOT EXISTS product(
                 About()
             validation()
     Create()
-apresentation()
-
-
-
-
-    
+apresentation()  
