@@ -47,36 +47,47 @@ CREATE TABLE IF NOT EXISTS user(
                         print("1 - Show our product")
                         print("2 - Add new product")
 
+                        choosen = input()
 
-                        def Product():
-                            def Create_product():
-                                cursor.execute("""
+
+                        if choosen == 1:
+                            def Product():
+                                def create_produtct():
+                                    cursor.execute("""
 CREATE TABLE IF NOT EXISTS product(
-                                               ID INTEGER PRIMARY KEY AUTOINCREMENT,
-                                               name TEXT NOT NULL,
-                                               preco INTEGER NOT NULL,
-                                               descrition TEXT NOT NULL
-                                               )
+                                                   ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                                                   name TEXT NOT NULL,
+                                                   preco INTEGER NOT NULL,
+                                                   descrition TEXT NOT NULL
+                                                   )
 """)
-                                conn.commit()
+                                    conn.commit()
 
-                            def view_product():
-                                Create_product()
-                                cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Televisa',145000,'Bom produto vindo diretamente da china em bom estado')")
-                                cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Computador',385000,'Elite bok com capacidade de suportar o que precisas')")
-                                cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Tefone',100000,'Ultimo grito do ZTE')")
+                                def view_product():
+                                    create_produtct()
+                                    
+                                    cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Televisa',145000,'Bom produto vindo diretamente da china em bom estado')")
+                                    cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Computador',385000,'Elite bok com capacidade de suportar o que precisas')")
+                                    cursor.execute("INSERT INTO product(name,preco,descrition) VALUES('Tefone',100000,'Ultimo grito do ZTE')")
 
-                                conn.commit()
+                                    conn.commit()
 
-                                cursor.execute("SELECT * FROM product")
+                                    cursor.execute("SELECT * FROM product")
 
-                                for rows in cursor.fetchall():
-                                    print("O name of product: " ,rows[1])
-                                    print("The preco: " ,rows[2])
-                                    print("The descrition: " ,rows[3])
+                                    for rows in cursor.fetchall():
+                                        print("The name: " ,rows[1])
+                                        print("The preco: " ,rows[2])
+                                        print("The descrition: " ,rows[3])
 
-                            view_product()
-                        Product()
+                                view_product()
+
+                            Product()
+
+
+
+
+
+
                 About()
             validation()
     Create()
