@@ -80,6 +80,7 @@ CREATE TABLE IF NOT EXISTS product(
                                     cursor.execute("SELECT * FROM product")
 
                                     for rows in cursor.fetchall():
+                               
                                         print("The name: " ,rows[1])
                                         print("The preco: " ,rows[2])
                                         print("The descrition: " ,rows[3])
@@ -111,5 +112,14 @@ CREATE TABLE IF NOT EXISTS product(
                     
                 About()
             validation()
-    Create()
+        Create()
+
+    elif choose == 2:
+        print("Welcome to back in my and your System")
+        print("Let your Login")
+
+        number = input()
+        password = input()
+
+
 apresentation()  
