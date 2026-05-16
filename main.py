@@ -42,8 +42,8 @@ CREATE TABLE IF NOT EXISTS usera(
                     cursor.execute("SELECT * FROM usera")
 
                     conn.commit()
-                    cursor.execute("DELETE FROM usera")
-                    conn.commit()
+                    #cursor.execute("DELETE FROM usera")
+                    #conn.commit()
 
 
 
@@ -66,8 +66,8 @@ CREATE TABLE IF NOT EXISTS product(
                                            )
 """)
                             conn.commit()
-                            cursor.execute("DELETE FROM product")
-                            conn.commit()
+                            #cursor.execute("DELETE FROM product")
+                            #conn.commit()
 
     
 
