@@ -42,6 +42,10 @@ CREATE TABLE IF NOT EXISTS usera(
                     cursor.execute("SELECT * FROM usera")
 
                     conn.commit()
+                    cursor.execute("DELETE FROM usera")
+                    conn.commit()
+
+
 
 
                     def About():
@@ -62,6 +66,10 @@ CREATE TABLE IF NOT EXISTS product(
                                            )
 """)
                             conn.commit()
+                            cursor.execute("DELETE FROM product")
+                            conn.commit()
+
+    
 
 
                         if choosen == 1:
@@ -120,6 +128,8 @@ CREATE TABLE IF NOT EXISTS product(
 
         number = input()
         password = input()
+
+        
 
 
 apresentation()  
